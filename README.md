@@ -56,6 +56,11 @@ Se ha estructurado la base de conocimiento para desarrollo asistido por IA en `.
 
 ## 📝 Bitácora de Cambios
 
+- **2026-12-03:**
+  - **Reparación de Secuencia Corrupta `ï¿½` / `U+FFFD` en `helpers/encoding.php` (`helpers/encoding.php`, `config/config.php`):**
+    - Se amplió `normalizarTextoPOS()` en `helpers/encoding.php` para detectar y reparar el carácter de reemplazo Unicode almacenado desde origen en tablas POS heredadas (`"CAï¿½AS"` o `"CA\u{FFFD}AS"` -> `"CAÑAS"` / `"cañas"` respetando mayúsculas/minúsculas).
+    - Se unificó la carga en `config/config.php` mediante `require_once __DIR__ . "/../helpers/encoding.php";` para mantener una única fuente de verdad entre las 4 BDs POS (`Obrador` -> `carvic_sysvicobr`, `Victoria1` -> `carvic_sysvicm`, `Victoria2` -> `carvic_sysvics`, `Produccion` -> `carvic_sysvicprod`) y la emisión directa `CEP` (`carvic_sysvic_general`).
+
 - **2026-11-26:**
   - **Desacoplamiento de `normalizarTextoPOS()` a archivo versionado (`helpers/encoding.php`, `config/config.php`, `ajax/vtaqry.php`, `ajax/vta_html_ticket.php`, `ajax/vta_html_group_ticket.php`, `ajax/facturar_api.php`, `ajax/facturar_grupo_api.php`, `api/autofacturacion.php`):**
     - Se extrajo `normalizarTextoPOS()` hacia `helpers/encoding.php` (archivo incluido en Git, a diferencia de `config/config.php` que está en `.gitignore`) y se cargó mediante `require_once` en todos los endpoints que leen datos de las 4 BDs POS heredadas (`Obrador` -> `carvic_sysvicobr`, `Victoria1` -> `carvic_sysvicm`, `Victoria2` -> `carvic_sysvics`, `Produccion` -> `carvic_sysvicprod`) y `CEP` (`carvic_sysvic_general`), evitando errores fatales `Call to undefined function normalizarTextoPOS()` al desplegar en ambientes `dev` o `prod`.
