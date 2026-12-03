@@ -389,9 +389,9 @@ $(document).ready(function () {
         });
         
         summaryHtml += `
-            <div style="display: flex; justify-content: space-between; padding: 12px 0; font-size: 1.25em; border-top: 2px solid #34495e; margin-top: 10px; background: #f9f9f9; padding-left: 5px; padding-right: 5px;">
+            <div style="display: flex; justify-content: space-between; padding: 12px 0; font-size: 1em; border-top: 2px solid #34495e; margin-top: 10px; background: #f9f9f9; padding-left: 5px; padding-right: 5px;">
                 <span><strong>TOTAL CONCILIADO</strong></span>
-                <span style="color: #34495e; font-weight: 800;">$${grandTotal.toFixed(2)}</span>
+                <span style="color: #34495e; font-weight: 600;">${grandTotal.toFixed(2)}</span>
             </div>
         </div>`;
 
